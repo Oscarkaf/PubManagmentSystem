@@ -1,0 +1,100 @@
+.container {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  background: #ffffff;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #222;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.header h1 {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.actions a {
+  text-decoration: none;
+  color: #fff;
+  background: #2c7be5;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0 20px 0;
+  flex-wrap: wrap;
+}
+
+.search-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex: 1 1 320px;
+}
+
+.search-form input[type="text"], .search-form input[type="search"] {
+  flex: 1 1 auto;
+  padding: 8px 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  outline: none;
+}
+
+.search-form button {
+  padding: 8px 12px;
+  border: none;
+  background: #28a745;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn {
+  display: inline-block;
+  padding: 8px 12px;
+  background: #2c7be5;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.content h2 {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+/* small responsive adjustments */
+@media (max-width: 640px) {
+  .header, .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .actions {
+    justify-content: flex-end;
+  }
+  .search-form {
+    width: 100%;
+  }
+}

@@ -1,0 +1,64 @@
+/* table.css - consistent table styles for lists */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 18px 0;
+  font-size: 0.95rem;
+}
+
+.table thead th {
+  text-align: left;
+  padding: 10px 12px;
+  background: #f8fbff;
+  border-bottom: 2px solid #eef3fb;
+  color: #0f1724;
+  font-weight: 700;
+}
+
+.table tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #1f2937;
+}
+
+.table tbody tr:hover {
+  background: #fbfdff;
+}
+
+.table .actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.table a {
+  color: #2c7be5;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.table button {
+  background: transparent;
+  border: 1px solid #e6eef8;
+  color: #bf2b2b;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.table .muted {
+  color: #6b7280;
+}
+
+/* responsive: make table horizontally scrollable on small screens */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 640px) {
+  .table thead th, .table tbody td {
+    padding: 8px 10px;
+  }
+}
