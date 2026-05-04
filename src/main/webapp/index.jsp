@@ -1,209 +1,172 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pub Management System</title>
+    <title>PubMS | Home</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
-<link rel="stylesheet" href="${pageContext.request.contextPath}/CSS/form.css">
-<link rel="stylesheet" href="${pageContext.request.contextPath}/CSS/login.css">
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f7fb;
+            color: #0f172a;
+        }
 
-<style>
+        .navbar {
+            height: 80px;
+            padding: 0 60px;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 25px rgba(15,23,42,0.08);
+        }
 
-body{
-    margin:0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(120deg,#f6f9ff,#eef2ff);
-}
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            color: #2563eb;
+        }
 
-/* NAVBAR */
-.navbar{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:20px 40px;
-    background:white;
-    box-shadow:0 4px 20px rgba(0,0,0,0.05);
-}
+        .nav a {
+            text-decoration: none;
+            padding: 12px 26px;
+            border-radius: 999px;
+            font-weight: 700;
+            margin-left: 12px;
+        }
 
-.logo{
-    font-size:1.4rem;
-    font-weight:600;
-    color:#667eea;
-}
+        .signin {
+            border: 2px solid #2563eb;
+            color: #2563eb;
+        }
 
-.nav-buttons a{
-    margin-left:15px;
-    text-decoration:none;
-    padding:10px 22px;
-    border-radius:25px;
-    font-size:0.9rem;
-    transition:.3s;
-}
+        .register {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+        }
 
-.nav-login{
-    border:2px solid #667eea;
-    color:#667eea;
-}
+        .hero {
+            width: 90%;
+            margin: 55px auto;
+            padding: 90px 40px;
+            border-radius: 35px;
+            text-align: center;
+            color: white;
+            background: linear-gradient(135deg, #2563eb, #06b6d4, #14b8a6);
+            box-shadow: 0 30px 80px rgba(37,99,235,0.3);
+        }
 
-.nav-login:hover{
-    background:#667eea;
-    color:white;
-}
+        .hero h1 {
+            font-size: 58px;
+            margin-bottom: 20px;
+        }
 
-.nav-register{
-    background:linear-gradient(135deg,#667eea,#764ba2);
-    color:white;
-}
+        .hero p {
+            font-size: 22px;
+            margin-bottom: 35px;
+        }
 
-.nav-register:hover{
-    transform:translateY(-2px);
-}
+        .hero a {
+            text-decoration: none;
+            padding: 15px 34px;
+            border-radius: 999px;
+            font-weight: 800;
+            margin: 8px;
+            display: inline-block;
+        }
 
-/* CONTAINER */
-.container{
-    max-width:1300px;
-    margin:auto;
-    padding:40px 30px;
-}
+        .primary {
+            background: white;
+            color: #2563eb;
+        }
 
-/* HERO */
-.hero{
-    text-align:center;
-    padding:80px 20px;
-    border-radius:20px;
-    background: linear-gradient(135deg,#4facfe,#00f2fe);
-    color:white;
-    box-shadow:0 20px 40px rgba(0,0,0,0.15);
-    margin-bottom:60px;
-}
+        .secondary {
+            border: 2px solid white;
+            color: white;
+        }
 
-.hero h1{
-    font-size:3rem;
-    margin-bottom:15px;
-}
+        .features {
+            width: 90%;
+            margin: 60px auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
 
-.hero p{
-    font-size:1.2rem;
-    opacity:.95;
-}
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 28px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(15,23,42,0.1);
+        }
 
-/* FEATURES */
-.features{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-    gap:30px;
-}
+        .card .icon {
+            font-size: 42px;
+            margin-bottom: 18px;
+        }
 
-.feature-card{
-    background:white;
-    padding:35px;
-    border-radius:20px;
-    box-shadow:0 10px 25px rgba(0,0,0,0.06);
-    text-align:center;
-    transition:.3s;
-}
+        .card h3 {
+            color: #2563eb;
+            font-size: 24px;
+            margin-bottom: 14px;
+        }
 
-.feature-card:hover{
-    transform:translateY(-10px);
-    box-shadow:0 20px 40px rgba(0,0,0,0.12);
-}
+        .card p {
+            color: #475569;
+            line-height: 1.6;
+        }
 
-.feature-card h3{
-    color:#2c7be5;
-    margin-bottom:12px;
-}
-
-.feature-card p{
-    color:#555;
-    line-height:1.6;
-}
-
-/* CTA BUTTONS */
-.cta-buttons{
-    text-align:center;
-    margin-top:50px;
-}
-
-.btn-primary{
-    background:linear-gradient(135deg,#667eea,#764ba2);
-    color:white;
-    padding:14px 36px;
-    border-radius:30px;
-    text-decoration:none;
-    margin:10px;
-    display:inline-block;
-    box-shadow:0 8px 20px rgba(0,0,0,0.15);
-    transition:.3s;
-}
-
-.btn-primary:hover{
-    transform:translateY(-3px);
-}
-
-.btn-secondary{
-    border:2px solid #667eea;
-    color:#667eea;
-    padding:14px 36px;
-    border-radius:30px;
-    text-decoration:none;
-    margin:10px;
-    display:inline-block;
-    transition:.3s;
-}
-
-.btn-secondary:hover{
-    background:#667eea;
-    color:white;
-}
-
-</style>
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+        }
+    </style>
 </head>
-
 <body>
 
-<!-- NAVBAR -->
 <div class="navbar">
     <div class="logo">🍺 PubMS</div>
-    <div class="nav-buttons">
-        <a href="${pageContext.request.contextPath}/login" class="nav-login">Sign In</a>
-        <a href="${pageContext.request.contextPath}/register" class="nav-register">Register</a>
+
+    <div class="nav">
+        <a class="signin" href="<%=request.getContextPath()%>/login">Sign In</a>
+        <a class="register" href="<%=request.getContextPath()%>/register">Register</a>
     </div>
 </div>
 
-<div class="container">
+<section class="hero">
+    <h1>Pub Management System</h1>
+    <p>Manage drinks, stock, and employees through a secure role-based platform.</p>
 
-    <div class="hero">
-        <h1>Welcome to Pub Management System</h1>
-        <p>Manage your pub's drinks inventory, orders, and customers efficiently</p>
+    <a class="primary" href="<%=request.getContextPath()%>/login">Get Started</a>
+    <a class="secondary" href="<%=request.getContextPath()%>/register">Create Account</a>
+</section>
+
+<section class="features">
+    <div class="card">
+        <div class="icon">🍹</div>
+        <h3>Drink Management</h3>
+        <p>Admins can add, edit, delete, and monitor drink inventory.</p>
     </div>
 
-    <div class="features">
-
-        <div class="feature-card">
-            <h3>🍺 Drink Management</h3>
-            <p>Easily manage your drink inventory with categories, prices, and stock levels</p>
-        </div>
-
-        <div class="feature-card">
-            <h3>📊 Order Processing</h3>
-            <p>Process customer orders with automatic stock management and transaction handling</p>
-        </div>
-
-        <div class="feature-card">
-            <h3>👥 User Management</h3>
-            <p>Manage staff accounts with role-based access control</p>
-        </div>
-
+    <div class="card">
+        <div class="icon">📦</div>
+        <h3>Stock Control</h3>
+        <p>Employees can search drinks and update stock quickly.</p>
     </div>
 
-    <div class="cta-buttons">
-        <a href="${pageContext.request.contextPath}/login" class="btn-primary">Sign In</a>
-        <a href="${pageContext.request.contextPath}/register" class="btn-secondary">Create Account</a>
+    <div class="card">
+        <div class="icon">👥</div>
+        <h3>Employee Access</h3>
+        <p>Admins can manage employee accounts with role-based access.</p>
     </div>
+</section>
 
-</div>
+<footer>
+    © 2026 Pub Management System
+</footer>
 
 </body>
 </html>

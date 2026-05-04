@@ -1,38 +1,45 @@
 package com.pubmanagmentsystem.controllers;
 
-import com.pubmanagmentsystem.model.User;
+import com.pubmanagmentsystem.model.Drink;
 import com.pubmanagmentsystem.service.DrinkService;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.*;
 
 import java.io.IOException;
+import java.util.List;
 
-@WebServlet(name = "SearchDrinkServlet", urlPatterns = {"/drinks/search"})
+@WebServlet("/searchDrink")
 public class SearchDrinkServlet extends HttpServlet {
 
     private static final long serialVersionUID = 1L;
     private final DrinkService drinkService = new DrinkService();
 
     @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+
         HttpSession session = req.getSession(false);
-        if (session == null || session.getAttribute("role") == null) {
+
+        if (session == null || session.getAttribute("user") == null) {
             resp.sendRedirect(req.getContextPath() + "/login");
             return;
         }
 
-        String q = req.getParameter("q");
-        req.setAttribute("drinks", drinkService.searchDrink(q));
-        req.getRequestDispatcher("/WEB-INF/pages/viewDrinks.jsp").forward(req, resp);
-    }
+        String keyword = req.getParameter("keyword");
 
-    @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        doGet(req, resp);
+        List<Drink> drinks;
+
+        if (keyword == null || keyword.trim().isEmpty()) {
+            drinks = drinkService.getAllDrinks();
+        } else {
+            drinks = drinkService.searchDrinks(keyword.trim());
+        }
+
+        req.setAttribute("drinks", drinks);
+        req.setAttribute("keyword", keyword);
+
+        req.getRequestDispatcher("/WEB-INF/pages/viewDrinks.jsp").forward(req, resp);
     }
 }

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Forgot Password - Pub Management</title>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/CSS/form.css">
+    <link rel="stylesheet" type="text/css" href="<%=request.getContextPath()%>/css/style.css?v=5">
     <style>
         .container { max-width: 500px; margin: 40px auto; }
         .info-message {

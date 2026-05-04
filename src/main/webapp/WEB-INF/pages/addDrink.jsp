@@ -1,37 +1,45 @@
-<%@ page contentType="text/html; charset=UTF-8" %>
+<%@ page import="com.pubmanagmentsystem.model.User" %>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+
+<%
+    User user = (User) session.getAttribute("user");
+    if (user == null || !"admin".equalsIgnoreCase(user.getRole())) {
+        response.sendRedirect(request.getContextPath() + "/login");
+        return;
+    }
+
+    String error = (String) request.getAttribute("error");
+%>
+
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Drink - Pub Management</title>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/CSS/form.css">
+    <title>Add Drink</title>
+    <link rel="stylesheet" type="text/css" href="<%=request.getContextPath()%>/css/style.css?v=5">
 </head>
 <body>
+
 <div class="container">
-    <h1>Add New Drink</h1>
+    <h1>Add Drink</h1>
 
-    <div class="error">${error}</div>
-    <div class="message">${message}</div>
+    <% if (error != null) { %>
+        <p class="error"><%= error %></p>
+    <% } %>
 
-    <form action="${pageContext.request.contextPath}/drinks/add" method="post" class="form">
-        <label for="name">Name</label>
-        <input type="text" id="name" name="name" value="${param.name}" required>
+    <form action="<%=request.getContextPath()%>/addDrink" method="post">
+        <label>Drink Name</label>
+        <input type="text" name="name" required>
 
-        <label for="category">Category</label>
-        <input type="text" id="category" name="category" value="${param.category}">
+        <label>Price</label>
+        <input type="number" step="0.01" name="price" required>
 
-        <label for="price">Price</label>
-        <input type="text" id="price" name="price" value="${param.price}" required>
+        <label>Stock</label>
+        <input type="number" name="stock" required>
 
-        <label for="stock">Stock</label>
-        <input type="number" id="stock" name="stock" value="${param.stock}" required>
-
-        <div class="form-actions">
-            <button type="submit">Add Drink</button>
-            <a class="btn" href="${pageContext.request.contextPath}/dashboard">Cancel</a>
-        </div>
+        <button type="submit" class="btn">Add Drink</button>
+        <a class="btn" href="<%=request.getContextPath()%>/viewDrinks">Cancel</a>
     </form>
 </div>
+
 </body>
 </html>

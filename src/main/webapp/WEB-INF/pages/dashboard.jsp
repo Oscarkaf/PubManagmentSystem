@@ -1,226 +1,177 @@
-<%@ page contentType="text/html; charset=UTF-8" %>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Pub Management</title>
+<%@ page import="com.pubmanagmentsystem.model.User" %>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
 
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/CSS/dashboard.css">
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/CSS/table.css">
+<%
+    User user = (User) session.getAttribute("user");
+    if (user == null) {
+        response.sendRedirect(request.getContextPath() + "/login");
+        return;
+    }
+%>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Dashboard</title>
 
     <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
         body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #0f172a;
-            color: #e2e8f0;
-        }
-
-        .container {
-            padding: 20px 40px;
-        }
-
-        .header {
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
-            background: #1e293b;
-            padding: 15px 25px;
-            border-radius: 12px;
-            margin-bottom: 20px;
         }
 
-        .header h1 {
-            margin: 0;
-            font-size: 22px;
+        .dashboard-card {
+            width: 820px;
+            background: white;
+            padding: 45px;
+            border-radius: 30px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.35);
+            text-align: center;
         }
 
-        .actions span {
-            margin-right: 15px;
-            font-size: 14px;
-            color: #94a3b8;
+        .badge {
+            display: inline-block;
+            background: #dbeafe;
+            color: #2563eb;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-weight: 800;
+            margin-bottom: 18px;
         }
 
-        .actions a {
-            color: #f87171;
-            text-decoration: none;
-            font-weight: bold;
+        h1 {
+            font-size: 38px;
+            margin-bottom: 12px;
+            color: #0f172a;
         }
 
-        .controls {
+        p {
+            color: #64748b;
+            font-size: 17px;
+            margin-bottom: 30px;
+        }
+
+        .search-box {
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 22px;
+            margin-bottom: 28px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .search-box h3 {
+            color: #2563eb;
+            margin-bottom: 16px;
+        }
+
+        .search-form {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
+            gap: 12px;
         }
 
         .search-form input {
-            padding: 8px 12px;
-            border-radius: 8px;
-            border: none;
-            outline: none;
-            margin-right: 10px;
+            flex: 1;
+            padding: 14px;
+            border-radius: 14px;
+            border: 1px solid #cbd5e1;
+            font-size: 15px;
         }
 
         .search-form button {
-            padding: 8px 16px;
+            padding: 14px 26px;
             border: none;
-            border-radius: 8px;
-            background: #3b82f6;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
             color: white;
+            font-weight: 800;
             cursor: pointer;
         }
 
-        .btn {
-            padding: 10px 16px;
-            border-radius: 8px;
-            background: #10b981;
-            color: white;
+        .actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .action-box {
             text-decoration: none;
-            font-weight: bold;
+            padding: 32px 25px;
+            border-radius: 24px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            transition: 0.25s;
+            color: #0f172a;
         }
 
-        .content h2 {
-            margin-bottom: 15px;
+        .action-box:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px rgba(15,23,42,0.16);
+            border-color: #2563eb;
         }
 
-        .table {
-            width: 100%;
-            border-collapse: collapse;
-            background: #1e293b;
-            border-radius: 12px;
-            overflow: hidden;
+        .icon {
+            font-size: 38px;
+            margin-bottom: 14px;
         }
 
-        .table th {
-            background: #334155;
-            padding: 12px;
-            text-align: left;
-            font-size: 14px;
+        .action-box h3 {
+            color: #2563eb;
+            margin-bottom: 10px;
+            font-size: 22px;
         }
 
-        .table td {
-            padding: 12px;
-            border-top: 1px solid #334155;
+        .action-box span {
+            color: #64748b;
+            font-size: 15px;
         }
 
-        .table tr:hover {
-            background: #273449;
+        .logout {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
         }
 
-        .table a {
-            color: #60a5fa;
-            text-decoration: none;
-            margin-right: 10px;
-        }
-
-        .table button {
-            background: #ef4444;
-            border: none;
-            padding: 6px 10px;
-            border-radius: 6px;
+        .logout h3,
+        .logout span {
             color: white;
-            cursor: pointer;
         }
-
     </style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="dashboard-card">
+    <div class="badge">Employee Access</div>
 
-    <header class="header">
-        <h1>🍺 Pub Dashboard</h1>
-        <div class="actions">
-            <c:if test="${not empty sessionScope.user}">
-                <span>
-                    Welcome, 
-                    <c:out value="${sessionScope.user.name}" />
-                    (<c:out value="${sessionScope.user.role}" />)
-                </span>
-            </c:if>
-            <a href="${pageContext.request.contextPath}/logout">Logout</a>
-        </div>
-    </header>
+    <h1>Welcome, <%= user.getName() %></h1>
+    <p>You can search drinks and update stock levels only.</p>
 
-    <section class="controls">
-        <form action="${pageContext.request.contextPath}/drinks/search" method="get" class="search-form">
-            <input type="text" name="q" placeholder="Search drinks..." value="${param.q}">
+    <div class="search-box">
+        <h3>Search Drink</h3>
+
+        <form class="search-form" action="<%=request.getContextPath()%>/searchDrink" method="get">
+            <input type="text" name="keyword" placeholder="Enter drink name..." required>
             <button type="submit">Search</button>
         </form>
+    </div>
 
-        <c:if test="${not empty sessionScope.user and sessionScope.user.role eq 'admin'}">
-            <a class="btn" href="${pageContext.request.contextPath}/drinks/add">+ Add Drink</a>
-        </c:if>
-    </section>
+    <div class="actions">
+        <a class="action-box" href="<%=request.getContextPath()%>/viewDrinks">
+            <div class="icon">🍹</div>
+            <h3>View Drinks</h3>
+            <span>Open drinks list and update stock.</span>
+        </a>
 
-    <section class="content">
-        <h2>Available Drinks</h2>
-
-        <table class="table">
-            <thead>
-            <tr>
-                <th>#</th>
-                <th>Name</th>
-                <th>Category</th>
-                <th>Price</th>
-                <th>Stock</th>
-                <c:if test="${not empty sessionScope.user and sessionScope.user.role eq 'admin'}">
-                    <th>Actions</th>
-                </c:if>
-            </tr>
-            </thead>
-
-            <tbody>
-            <c:if test="${not empty requestScope.drinks}">
-                <c:forEach var="d" items="${requestScope.drinks}">
-                    <tr>
-                        <td><c:out value="${d.id}" /></td>
-                        <td><c:out value="${d.name}" /></td>
-                        <td><c:out value="${d.category}" /></td>
-                        <td>$<c:out value="${d.price}" /></td>
-                        <td><c:out value="${d.stock}" /></td>
-
-                        <c:choose>
-                            <c:when test="${not empty sessionScope.user and sessionScope.user.role eq 'admin'}">
-                                <td>
-                                    <a href="${pageContext.request.contextPath}/drinks/update?id=${d.id}">Edit</a>
-
-                                    <form action="${pageContext.request.contextPath}/drinks/delete" method="post" style="display:inline">
-                                        <input type="hidden" name="id" value="${d.id}">
-                                        <button type="submit" onclick="return confirm('Delete this drink?');">Delete</button>
-                                    </form>
-                                </td>
-                            </c:when>
-                        </c:choose>
-
-                    </tr>
-                </c:forEach>
-            </c:if>
-
-            <c:if test="${empty requestScope.drinks}">
-                <tr>
-                    <c:choose>
-                        <c:when test="${not empty sessionScope.user and sessionScope.user.role eq 'admin'}">
-                            <td colspan="6">No drinks found</td>
-                        </c:when>
-                        <c:otherwise>
-                            <td colspan="5">No drinks found</td>
-                        </c:otherwise>
-                    </c:choose>
-                </tr>
-            </c:if>
-
-            </tbody>
-        </table>
-
-    </section>
-
-    <c:out value="JSTL is working" />
-
+        <a class="action-box logout" href="<%=request.getContextPath()%>/logout">
+            <div class="icon">🚪</div>
+            <h3>Logout</h3>
+            <span>Safely exit your employee account.</span>
+        </a>
+    </div>
 </div>
 
 </body>

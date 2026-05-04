@@ -1,141 +1,153 @@
-<%@ page contentType="text/html; charset=UTF-8" %>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%
+    String error = (String) request.getAttribute("error");
+%>
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register - Pub Management</title>
-
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/CSS/form.css">
+    <title>Register | Pub Management System</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
-            height: 100vh;
-            background: linear-gradient(135deg, #0f172a, #1e293b);
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
             display: flex;
-            justify-content: center;
             align-items: center;
-            color: #e2e8f0;
+            justify-content: center;
+            color: #0f172a;
         }
 
-        .container {
-            width: 100%;
-            max-width: 450px;
-            background: rgba(30, 41, 59, 0.85);
-            backdrop-filter: blur(10px);
-            padding: 30px;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        .auth-card {
+            width: 440px;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.35);
         }
 
-        h1 {
+        .logo {
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
         }
 
-        .form label {
+        .logo h1 {
+            margin: 0;
+            font-size: 30px;
+            color: #0f172a;
+        }
+
+        .logo p {
+            margin-top: 8px;
+            color: #64748b;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 28px;
+            color: #1e293b;
+        }
+
+        label {
             display: block;
-            margin-top: 10px;
-            margin-bottom: 5px;
-            font-size: 14px;
-            color: #94a3b8;
+            margin-bottom: 7px;
+            font-weight: 700;
+            color: #334155;
         }
 
-        .form input {
+        input {
             width: 100%;
-            padding: 10px;
-            border-radius: 8px;
-            border: none;
+            padding: 14px;
+            margin-bottom: 18px;
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            font-size: 15px;
+            background: #f8fafc;
+        }
+
+        input:focus {
             outline: none;
-            background: #1e293b;
-            color: white;
+            border-color: #2563eb;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(37,99,235,0.15);
         }
 
-        .form input:focus {
-            border: 1px solid #3b82f6;
-        }
-
-        button {
+        .btn {
             width: 100%;
-            margin-top: 15px;
-            padding: 10px;
-            border-radius: 8px;
+            padding: 14px;
             border: none;
-            background: #10b981;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
             color: white;
-            font-weight: bold;
+            font-size: 16px;
+            font-weight: 700;
             cursor: pointer;
+            box-shadow: 0 12px 25px rgba(37,99,235,0.35);
         }
 
-        .error {
-            background: #7f1d1d;
-            padding: 10px;
-            border-radius: 8px;
-            margin-bottom: 10px;
-            color: #fecaca;
-        }
-
-        .message {
-            background: #064e3b;
-            padding: 10px;
-            border-radius: 8px;
-            margin-bottom: 10px;
-            color: #6ee7b7;
+        .btn:hover {
+            background: linear-gradient(135deg, #1d4ed8, #1e40af);
         }
 
         .bottom-text {
-            margin-top: 15px;
             text-align: center;
-            font-size: 14px;
-            color: #94a3b8;
+            margin-top: 24px;
+            color: #64748b;
         }
 
-        a {
-            color: #60a5fa;
+        .bottom-text a {
+            color: #2563eb;
+            font-weight: 700;
             text-decoration: none;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 12px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 700;
+            margin-bottom: 18px;
         }
     </style>
 </head>
-
 <body>
 
-<div class="container">
+<div class="auth-card">
+    <div class="logo">
+        <h1>Pub Management</h1>
+        <p>Create your employee account</p>
+    </div>
 
-    <h1>🍻 Create Account</h1>
+    <h2>Register</h2>
 
-    <% if (request.getAttribute("error") != null) { %>
-        <div class="error"><%= request.getAttribute("error") %></div>
+    <% if (error != null) { %>
+        <div class="error"><%= error %></div>
     <% } %>
 
-    <% if (request.getAttribute("message") != null) { %>
-        <div class="message"><%= request.getAttribute("message") %></div>
-    <% } %>
+    <form action="<%=request.getContextPath()%>/register" method="post">
+        <label>Name</label>
+        <input type="text" name="name" placeholder="Enter your full name" required>
 
-    <form action="${pageContext.request.contextPath}/register" method="post" class="form">
+        <label>Email</label>
+        <input type="email" name="email" placeholder="Enter your email" required>
 
-        <label for="name">Full Name</label>
-        <input type="text" id="name" name="name" value="${param.name}" required>
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Create password" required>
 
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" value="${param.email}" required>
-
-        <label for="password">Password</label>
-        <input type="password" id="password" name="password" required>
-
-        <label for="confirmPassword">Confirm Password</label>
-        <input type="password" id="confirmPassword" name="confirmPassword" required>
-
-        <button type="submit">Register</button>
-
+        <button type="submit" class="btn">Create Account</button>
     </form>
 
-    <p class="bottom-text">
+    <div class="bottom-text">
         Already have an account?
-        <a href="${pageContext.request.contextPath}/login">Login</a>
-    </p>
-
+        <a href="<%=request.getContextPath()%>/login">Login here</a>
+    </div>
 </div>
 
 </body>
